@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Commerce ERP | Operations workspace for TEMU and SHEIN sellers</title>
+<meta name="description" content="Global Commerce ERP syncs TEMU orders, shipping labels, product listings and inventory into one operations workspace for cross-border sellers.">
+<style>
+:root{
+  --ink:#0d1b2a; --ink-soft:#3f5468; --line:#e6ecf3; --bg:#ffffff; --bg-soft:#f5f8fc;
+  --brand:#0f6e6a; --brand-dark:#0b534f; --accent:#25c2b8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.2px}
+.brand img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+.nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--brand)}
+.hero{padding:84px 0 72px;background:linear-gradient(180deg,#f7fafc 0%,#ffffff 100%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:#e8f6f4;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+h1{font-size:46px;line-height:1.15;letter-spacing:-1.2px;margin:0 0 20px;font-weight:700}
+.lead{font-size:18px;color:var(--ink-soft);margin:0 0 30px;max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#c7d4e0}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 18px 40px rgba(13,27,42,.08)}
+.hero-card h3{margin:0 0 4px;font-size:15px}
+.hero-card p{margin:0 0 18px;font-size:13px;color:#6b7f92}
+.stat{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.stat b{font-size:14px;font-weight:600}
+.stat span{font-size:13px;color:#6b7f92;margin-left:auto;text-align:right}
+section{padding:76px 0}
+.section-head{max-width:640px;margin-bottom:44px}
+h2{font-size:32px;letter-spacing:-.6px;margin:0 0 14px;line-height:1.3}
+.section-head p{margin:0;color:var(--ink-soft);font-size:16.5px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff}
+.card h3{font-size:17px;margin:0 0 10px}
+.card p{margin:0;color:var(--ink-soft);font-size:14.5px}
+.icon{width:38px;height:38px;border-radius:10px;background:#e8f6f4;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px;font-size:15px}
+.soft{background:var(--bg-soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.step-num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.step h3{font-size:16.5px;margin:0 0 8px}
+.step p{margin:0;color:var(--ink-soft);font-size:14.5px}
+.security{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.list{margin:0;padding:0;list-style:none}
+.list li{position:relative;padding-left:26px;margin-bottom:12px;color:var(--ink-soft);font-size:15px}
+.list li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.contact{background:var(--ink);color:#fff;border-radius:16px;padding:44px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
+.contact h2{color:#fff;margin:0 0 8px;font-size:26px}
+.contact p{margin:0;color:#b8c6d4;font-size:15px}
+.contact a.btn-primary{background:#fff;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:#6b7f92;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero-grid,.security{grid-template-columns:1fr}
+  .grid-3,.steps{grid-template-columns:1fr}
+  h1{font-size:36px}
+  .nav-links{display:none}
+  .hero{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="assets/logo.png" alt="Global Commerce ERP logo"> Global Commerce ERP</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Built for TEMU and SHEIN sellers</span>
+        <h1>Run orders, labels and listings in one place.</h1>
+        <p class="lead">Global Commerce ERP connects to TEMU today and is expanding to SHEIN, so your team can pull orders, print shipping labels, manage products and keep inventory accurate across every shop.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Talk to us</a>
+          <a class="btn btn-ghost" href="#features">See what it does</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Today</h3>
+        <p>Operations at a glance</p>
+        <div class="stat"><span class="dot"></span><b>Orders synced</b><span>Live from TEMU</span></div>
+        <div class="stat"><span class="dot"></span><b>Labels ready</b><span>Bulk print and push tracking</span></div>
+        <div class="stat"><span class="dot"></span><b>Listings managed</b><span>Price and stock in sync</span></div>
+        <div class="stat"><span class="dot"></span><b>Audit trail</b><span>Every action recorded</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything your fulfillment team touches, connected.</h2>
+        <p>One workspace replaces the spreadsheets and copy-paste between your shop and your warehouse.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="icon">01</div><h3>Order sync</h3><p>New orders, status changes and returns arrive automatically with buyer, item, payment and fulfillment details ready for picking and packing.</p></div>
+        <div class="card"><div class="icon">02</div><h3>Shipping labels</h3><p>Generate and print labels in bulk, then write tracking numbers back to your marketplace without manual copy-paste.</p></div>
+        <div class="card"><div class="icon">03</div><h3>Product and listing management</h3><p>Create, edit and publish products, update prices and stock, and manage a catalogue across shops from one place.</p></div>
+        <div class="card"><div class="icon">04</div><h3>Inventory sync</h3><p>Stock levels adjust as orders are fulfilled, reducing overselling and manual reconciliation.</p></div>
+        <div class="card"><div class="icon">05</div><h3>Reporting and audit</h3><p>Dashboards for sales, fulfillment exceptions and team activity, with role-based access and a full audit trail.</p></div>
+        <div class="card"><div class="icon">06</div><h3>Support</h3><p>Onboarding assistance and email support for your team while you ramp up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three steps to get running.</h2>
+        <p>No re-platforming. Keep your shop and warehouse where they are.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">Step 1</div><h3>Authorize your shop</h3><p>Connect your store through the marketplace's authorized app flow and approve the permissions you need.</p></div>
+        <div class="step"><div class="step-num">Step 2</div><h3>Connect your workflow</h3><p>Map your warehouse, carriers and catalogue. Orders and stock begin syncing to your workspace.</p></div>
+        <div class="step"><div class="step-num">Step 3</div><h3>Fulfil and grow</h3><p>Pick, pack and ship from one queue while listings, prices and inventory stay consistent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="wrap security">
+      <div>
+        <h2>Security is part of the product.</h2>
+        <p style="color:var(--ink-soft);font-size:16.5px;margin:0">Seller data is only used to run the operations you authorize. Access is limited to the people who need it, and every change is logged.</p>
+      </div>
+      <ul class="list">
+        <li>TLS encryption in transit and encryption at rest</li>
+        <li>Least-privilege access with role-based permissions</li>
+        <li>Audit logging for administrative and data actions</li>
+        <li>Vulnerability management and documented incident response</li>
+        <li>Data retained only as long as needed to provide the service</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Questions before you start?</h2>
+          <p>Email us and we will get back within one business day.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:2168799604@qq.com">2168799604@qq.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 ASYFNM TRADING LLC · 600 E High St, Lexington, KY 40502</div>
+    <div><a href="privacy/" style="text-decoration:none">Privacy Policy</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
